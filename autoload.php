@@ -1,0 +1,23 @@
+<?php
+// require config files
+foreach(glob('../config/*.php') as $filename) {
+  require $filename;
+}
+
+// require core files
+foreach(glob('../core/*.php') as $filename) {
+  require $filename;
+}
+
+spl_autoload_register(function($class) {
+  $file = '../' . str_replace('\\', '/', $class) . '.php';
+
+  if(file_exists($file)) {
+    require $file;
+  }
+});
+
+APP_DEBUG ? ini_set('display_error', 1) : ini_set('display_error', 0);
+
+$app = new App;
+$app->run();
